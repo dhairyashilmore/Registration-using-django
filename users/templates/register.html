@@ -1,0 +1,568 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Register - User Management</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            }
+            50% {
+                box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+            }
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes inputFocus {
+            from {
+                transform: scale(0.98);
+            }
+            to {
+                transform: scale(1);
+            }
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(255,255,255,0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .container {
+            background: white;
+            padding: 45px;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 480px;
+            position: relative;
+            z-index: 1;
+            animation: fadeInDown 0.6s ease-out, pulse 3s ease-in-out infinite;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .header-icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+            animation: slideDown 0.6s ease-out 0.1s both;
+            display: inline-block;
+        }
+        
+        h2 {
+            color: #2c3e50;
+            font-size: 32px;
+            margin-bottom: 8px;
+            animation: slideInLeft 0.6s ease-out 0.15s both;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            color: #999;
+            font-size: 14px;
+            animation: slideInLeft 0.6s ease-out 0.2s both;
+            font-weight: 500;
+        }
+        
+        .form-wrapper {
+            animation: fadeInUp 0.6s ease-out 0.25s both;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+        
+        .form-group:nth-child(1) { animation-delay: 0.3s; }
+        .form-group:nth-child(2) { animation-delay: 0.38s; }
+        .form-group:nth-child(3) { animation-delay: 0.46s; }
+        
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="number"] {
+            width: 100%;
+            padding: 13px 15px;
+            border: 2px solid #e8e8e8;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background-color: #f8f9fb;
+            color: #333;
+        }
+        
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.12);
+            background-color: #ffffff;
+            animation: inputFocus 0.2s ease;
+        }
+        
+        input::placeholder {
+            color: #bbb;
+        }
+        
+        input[type="text"]:valid {
+            border-color: #4CAF50;
+        }
+        
+        .input-info {
+            font-size: 12px;
+            color: #999;
+            margin-top: 7px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 500;
+        }
+        
+        .info-icon {
+            color: #667eea;
+            font-size: 13px;
+        }
+        
+        .required-asterisk {
+            color: #e74c3c;
+            font-weight: 700;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 35px;
+            animation: fadeInUp 0.6s ease-out 0.54s both;
+        }
+        
+        button {
+            flex: 1;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn-submit::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: left 0.4s ease;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-submit:hover::before {
+            left: 100%;
+        }
+        
+        .btn-submit:active {
+            transform: translateY(-1px);
+        }
+        
+        .btn-submit.loading {
+            pointer-events: none;
+            opacity: 0.9;
+        }
+        
+        .btn-reset {
+            background: linear-gradient(135deg, #f0f0f0 0%, #e8e8e8 100%);
+            color: #333;
+            font-weight: 600;
+            border: 2px solid #e0e0e0;
+        }
+        
+        .btn-reset:hover {
+            background: linear-gradient(135deg, #e0e0e0 0%, #d0d0d0 100%);
+            transform: translateY(-2px);
+            border-color: #999;
+        }
+        
+        .divider {
+            text-align: center;
+            margin: 32px 0;
+            position: relative;
+            animation: fadeInUp 0.6s ease-out 0.5s both;
+        }
+        
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #e0e0e0, transparent);
+        }
+        
+        .divider-text {
+            background: white;
+            padding: 0 12px;
+            color: #999;
+            font-size: 13px;
+            position: relative;
+            font-weight: 600;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 12px;
+            animation: fadeInUp 0.6s ease-out 0.58s both;
+        }
+        
+        .nav-link {
+            flex: 1;
+            text-align: center;
+            padding: 13px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid #e0e0e0;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        
+        .nav-link.primary {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            border-color: #4CAF50;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.2);
+        }
+        
+        .nav-link.primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.35);
+            background: linear-gradient(135deg, #45a049 0%, #3d8b40 100%);
+        }
+        
+        .nav-link.secondary {
+            color: #667eea;
+            background: #f5f7ff;
+        }
+        
+        .nav-link.secondary:hover {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+        
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            padding: 16px 24px;
+            border-radius: 10px;
+            color: white;
+            font-weight: 600;
+            animation: slideDown 0.4s ease-out;
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            max-width: 320px;
+            font-size: 14px;
+        }
+        
+        .toast.success {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+        }
+        
+        .toast.error {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 20px;
+                border-radius: 12px;
+            }
+            
+            h2 {
+                font-size: 26px;
+            }
+            
+            .header-icon {
+                font-size: 48px;
+            }
+            
+            .button-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .toast {
+                bottom: 20px;
+                right: 20px;
+                left: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-icon"></div>
+            <h2>Register</h2>
+            <p class="subtitle">Join our community today</p>
+        </div>
+        
+        <div class="form-wrapper">
+            <form method="post" onsubmit="handleSubmit(event)">
+                {% csrf_token %}
+                
+                <div class="form-group">
+                    <label for="name"> Full Name <span class="required-asterisk">*</span></label>
+                    <div class="input-wrapper">
+                        <input 
+                            type="text" 
+                            id="name" 
+                            name="name" 
+                            placeholder="John Doe"
+                            required
+                            minlength="3"
+                            maxlength="100"
+                        >
+                    </div>
+                    <div class="input-info">
+                        <span class="info-icon">ℹ</span>
+                        <span>Minimum 3 characters</span>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email"> Email Address <span class="required-asterisk">*</span></label>
+                    <div class="input-wrapper">
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            placeholder="john@example.com"
+                            required
+                        >
+                    </div>
+                    <div class="input-info">
+                        <span class="info-icon">ℹ</span>
+                        <span>Valid email format required</span>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="age"> Age <span class="required-asterisk">*</span></label>
+                    <div class="input-wrapper">
+                        <input 
+                            type="number" 
+                            id="age" 
+                            name="age" 
+                            placeholder="25"
+                            required
+                            min="18"
+                            max="120"
+                        >
+                    </div>
+                    <div class="input-info">
+                        <span class="info-icon">ℹ</span>
+                        <span>Between 18 and 120 years</span>
+                    </div>
+                </div>
+                
+                <div class="button-group">
+                    <button type="submit" class="btn-submit"> Register</button>
+                    <button type="reset" class="btn-reset"> Clear</button>
+                </div>
+            </form>
+        </div>
+        
+        <div class="divider">
+            <div class="divider-text">OR</div>
+        </div>
+        
+        <div class="nav-links">
+            <a href="{% url 'list' %}" class="nav-link primary"> View Users</a>
+            <a href="/" class="nav-link secondary"> Home</a>
+        </div>
+    </div>
+    
+    <script>
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = 	oast  + type;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(100px)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+        
+        function handleSubmit(event) {
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const age = document.getElementById('age').value;
+            const submitBtn = event.target.querySelector('.btn-submit');
+            
+            if (name.length < 3) {
+                event.preventDefault();
+                showToast(' Name must be at least 3 characters', 'error');
+                return false;
+            }
+            
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                event.preventDefault();
+                showToast(' Please enter a valid email address', 'error');
+                return false;
+            }
+            
+            if (age < 18 || age > 120) {
+                event.preventDefault();
+                showToast(' Age must be between 18 and 120', 'error');
+                return false;
+            }
+            
+            submitBtn.classList.add('loading');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = ' Registering...';
+            
+            return true;
+        }
+        
+        document.getElementById('name').addEventListener('blur', function() {
+            if (this.value.trim().length < 3 && this.value.length > 0) {
+                showToast(' Name must be at least 3 characters', 'error');
+            }
+        });
+        
+        document.getElementById('email').addEventListener('blur', function() {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(this.value) && this.value.length > 0) {
+                showToast(' Invalid email format', 'error');
+            }
+        });
+        
+        document.getElementById('age').addEventListener('blur', function() {
+            const age = parseInt(this.value);
+            if ((age < 18 || age > 120) && this.value.length > 0) {
+                showToast(' Age must be between 18 and 120', 'error');
+            }
+        });
+    </script>
+</body>
+</html>
